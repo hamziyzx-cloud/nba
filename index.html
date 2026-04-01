@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBA Predictions</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    text-align: center;
+  }
+
+  h1 {
+    margin-top: 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+  }
+
+  .card {
+    background: #1e293b;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .item:last-child {
+    border-bottom: none;
+  }
+
+  .rank {
+    font-weight: bold;
+    color: #38bdf8;
+  }
+
+  .prob {
+    color: #22c55e;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🏆 NBA Predictions</h1>
+
+  <div class="card">
+    <h2>🔥 MVP Race</h2>
+    <div id="mvp"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 Championship Odds</h2>
+    <div id="teams"></div>
+  </div>
+</div>
+
+<script>
+function loadMVP() {
+  fetch("mvp.json")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("mvp");
+      container.innerHTML = "";
+
+      data.forEach((p, index) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <span class="rank">#${index + 1} ${p.name} (${p.team})</span>
+          <span class="prob">${(p.mvp_prob * 100).toFixed(2)}%</span>
+        `;
+        container.appendChild(div);
+      });
+    });
+}
+
+function loadTeams() {
+  fetch("teams.json")
+    .then(res => res.json())
+    .then(data => {
+      const container = document.getElementById("teams");
+      container.innerHTML = "";
+
+      data.forEach((t, index) => {
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          <span class="rank">#${index + 1} ${t.team}</span>
+          <span class="prob">${(t.champ_prob * 100).toFixed(2)}%</span>
+        `;
+        container.appendChild(div);
+      });
+    });
+}
+
+loadMVP();
+loadTeams();
+</script>
+
+</body>
+</html>
